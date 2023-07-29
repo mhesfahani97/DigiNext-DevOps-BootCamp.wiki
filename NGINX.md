@@ -1,9 +1,9 @@
 ***
-# What is webserver?
+# What is a webserver?
 A web server is a software application that serves web content to clients, typically web browsers, in response to their requests. It handles HTTP requests from clients and delivers web pages, images, files, and other resources over the internet. 
 
 
-## why NGINX?
+## Why NGINX?
 1- High Performance: Nginx is known for its excellent performance and low resource usage, making it efficient in handling a large number of concurrent connections and high traffic loads.<br />
 2- Scalability: It's designed to be highly scalable, making it suitable for both small projects and large-scale applications.<br />
 3- Load Balancing: Nginx can distribute incoming traffic across multiple backend servers, ensuring optimal resource utilization and preventing server overload.<br />
