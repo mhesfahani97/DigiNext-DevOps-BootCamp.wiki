@@ -250,3 +250,78 @@ http {
 `return 301 http://llinux.ir;` Returns a 301 HTTP status code (Moved Permanently) with a redirection URL of http://llinux.ir.<br />
 `return 302 http://llinux.ir;` Returns a 302 HTTP status code (Found) with a redirection URL of http://llinux.ir.<br />
 `return 404;` Returns a 404 HTTP status code (Not Found).
+***
+# Nginx/nginx2.conf 🐅 
+***
+```nginx
+load_module /usr/lib/nginx/modules/ngx_stream_module.so;
+user esi;
+worker_processes auto;
+error_log /var/log/nginx/error.log;
+pid /run/nginx.pid;
+```
+`load_module /usr/lib/nginx/modules/ngx_stream_module.so;` Just load stream module.<br />
+`user esi;` Sets the user under which the Nginx worker processes will run.<br />
+`worker_processes auto;` Configures the number of worker processes that Nginx will spawn to handle incoming requests.<br />
+`error_log /var/log/nginx/error.log;` Specifies the path where Nginx will log error messages.<br />
+`pid /run/nginx.pid;` Sets the path to the file where the Nginx master process ID (PID) will be stored.
+***
+```nginx
+events {
+        worker_connections 2048;
+}
+```
+Sets the maximum number of connections that each worker process can handle concurrently.
+***
+```nginx
+stream {
+        upstream tcp_check {
+                server 127.0.0.1:81;
+                server 127.0.0.1:82;
+        }
+        server {
+                listen 8081;
+                proxy_pass tcp_check;
+        }
+}
+```
+`stream:` This block is used for configuring TCP and UDP stream handling.<br />
+`upstream tcp_check` This means the traffic will be forwarded to these servers for TCP stream processing.<br />
+`server` This is the stream server block.<br />
+`listen 8081;` Configures the stream server to listen on port 8081 for incoming TCP connections.<br />
+`proxy_pass tcp_check;` Forwards incoming TCP traffic to the tcp_check upstream group, using the IP hash load balancing method.
+***
+```nginx
+http {
+        upstream lb {
+                ip_hash;
+                server 127.0.0.1:81;
+                server 127.0.0.1:82;
+        }
+        server {
+                listen  80;
+                location / {
+                        error_log /var/log/nginx/error_root.log;
+                        access_log /var/log/nginx/access_root.log;
+                        proxy_pass http://lb;
+                }
+        }
+        server {
+                listen 81;
+                location / {
+                        root /var/www/nginx/server1;
+                }
+        }
+        server{
+                listen 82;
+                location / {
+                        root /var/www/nginx/server2;
+                }
+        }
+}
+
+```
+`http` This block contains the main configuration for HTTP-related settings in Nginx.<br />
+`upstream lb` This means the HTTP traffic will be forwarded to two servers on 127.0.0.1 with ports 81 and 82 for load balancing.<br />
+`proxy_pass http://lb;` lb will distribute the traffic between the two defined servers (127.0.0.1:81 and 127.0.0.1:82) using the IP hash load balancing method.
+***
