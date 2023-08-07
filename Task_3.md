@@ -1,5 +1,11 @@
 ***
 # HAProxy_Learning/haproxy.cfg
+
+<p align="center">
+  <img width="300" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/920b23c4-ae2e-4771-b9b3-eda719c85e69">
+</p>
+
+***
 ```haproxy
    global
        log             127.0.0.1 local2
@@ -78,5 +84,5 @@
    This section defines a backend named "back_nginx" with the following settings:
    - `balance roundrobin`: Specifies the load balancing algorithm to be round-robin, which distributes requests evenly among the listed servers.
    - `server` directives define backend servers with their names and IP:port combinations. The 'check' keyword indicates that HAProxy should periodically check the server's health.
-
+***
 Feel free to use this text in your GitHub wiki. If you have any more questions or need further assistance, please don't hesitate to ask!
