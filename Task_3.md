@@ -57,25 +57,24 @@
      - `connect 10s` The time allowed for a connection to be established between HAProxy and a backend server.
      - `client 1` The time a client (usually a user's browser) is allowed to be connected to HAProxy while waiting for a response.
 
-   - 'maxconn': Sets the maximum number of concurrent connections per frontend.
-3. Frontend Section (main):
+   - ‍‍‍‍‍`maxconn‍` Sets the maximum number of concurrent connections per frontend.
+
+```haproxy
    frontend main 
        bind *:80
        use_backend back_nginx
+```
    This section defines a frontend named "main" that listens on all available IPv4 addresses on port 80. The incoming requests to this port will be forwarded to the backend named "back_nginx" using the 'use_backend' directive.
 
-4. Backend Section (back_nginx):
+```haproxy
    backend back_nginx
        balance roundrobin
        server web1 web1:80 check
        server web2 web2:80 check
        server web3 web3:80 check
-   This section defines a backend named "back_nginx" with the following settings:
-   - 'balance roundrobin': Specifies the load balancing algorithm to be round-robin, which distributes requests evenly among the listed servers.
-   - 'server' directives define backend servers with their names and IP:port combinations. The 'check' keyword indicates that HAProxy should periodically check the server's health.
-
-In summary, this HAProxy configuration sets up a load balancer that listens on port 80, accepts incoming HTTP requests, and distributes them in a round-robin manner among three backend servers (web1, web2, and web3) that are checked for health periodically.
-
-Keep in mind that this is a basic explanation of the configuration. HAProxy offers a wide range of features and options for more advanced configurations, including SSL termination, ACLs, and more. It's important to thoroughly understand your application's needs and the capabilities of HAProxy before implementing it in a production environment.
 ```
+   This section defines a backend named "back_nginx" with the following settings:
+   - `balance roundrobin`: Specifies the load balancing algorithm to be round-robin, which distributes requests evenly among the listed servers.
+   - `server` directives define backend servers with their names and IP:port combinations. The 'check' keyword indicates that HAProxy should periodically check the server's health.
+
 Feel free to use this text in your GitHub wiki. If you have any more questions or need further assistance, please don't hesitate to ask!
