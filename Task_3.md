@@ -1,3 +1,4 @@
+***
 # HAProxy_Learning/haproxy.cfg
 ```haproxy
    global
@@ -21,7 +22,7 @@
    - `maxconn`: Limits the maximum number of concurrent connections the HAProxy instance can handle.
    - `user` and `group`: Sets the user and group that the HAProxy process will run as for security reasons.
    - `daemon`: Instructs HAProxy to run as a background daemon.  
-
+***
 ```haproxy
 ‍‍‍   defaults
        mode                    http
@@ -59,14 +60,14 @@
      - `client 1` The time a client (usually a user's browser) is allowed to be connected to HAProxy while waiting for a response.
 
    - ‍‍‍‍‍`maxconn‍` Sets the maximum number of concurrent connections per frontend.
-
+***
 ```haproxy
    frontend main 
        bind *:80
        use_backend back_nginx
 ```
    This section defines a frontend named "main" that listens on all available IPv4 addresses on port 80. The incoming requests to this port will be forwarded to the backend named "back_nginx" using the 'use_backend' directive.
-
+***
 ```haproxy
    backend back_nginx
        balance roundrobin
