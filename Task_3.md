@@ -5,8 +5,8 @@
   <img width="300" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/920b23c4-ae2e-4771-b9b3-eda719c85e69">
 </p>
 
-***
-```haproxy
+## Global Settings
+```cfg
    global
        log             127.0.0.1 local2
        chroot          /var/lib/haproxy
@@ -28,8 +28,8 @@
    - `maxconn`: Limits the maximum number of concurrent connections the HAProxy instance can handle.
    - `user` and `group`: Sets the user and group that the HAProxy process will run as for security reasons.
    - `daemon`: Instructs HAProxy to run as a background daemon.  
-***
-```haproxy
+## Defaults
+```cfg
 ‍‍‍   defaults
        mode                    http
        log                     global
@@ -66,15 +66,15 @@
      - `client 1` The time a client (usually a user's browser) is allowed to be connected to HAProxy while waiting for a response.
 
    - ‍‍‍‍‍`maxconn‍` Sets the maximum number of concurrent connections per frontend.
-***
-```haproxy
+## Frontend Configuration
+```cfg
    frontend main 
        bind *:80
        use_backend back_nginx
 ```
    This section defines a frontend named "main" that listens on all available IPv4 addresses on port 80. The incoming requests to this port will be forwarded to the backend named "back_nginx" using the 'use_backend' directive.
-***
-```haproxy
+## Backend Configuration
+```cfg
    backend back_nginx
        balance roundrobin
        server web1 web1:80 check
