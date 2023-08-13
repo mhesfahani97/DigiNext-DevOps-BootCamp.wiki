@@ -1,5 +1,5 @@
 ***
-# local/docker-compose.yml 🐰 
+# WP_Task/docker-compose.yml 🐰 
 
 <p align="center">
   <img width="300" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/ca444bc6-3dec-4fbf-838c-8b008a70ce34">
@@ -80,7 +80,7 @@ It is where you define the various services that make up your application.
 `wp_files:/var/www/html:` It mounts the volume named wp_files into the container at the path /var/www/html. This ensures that the Nginx container has access to the same WordPress files as the wp container.<br />
 ***
 
-# local/conf.d/nginx.conf 🐤
+# WP_Task/conf.d/nginx.conf 🐤
 
 <p align="center">
   <img width="600" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/ddf5a37e-cd10-4078-979d-155dc4534456">
@@ -161,7 +161,7 @@ location ~ \.php$ {
 'fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;' Sets the value of the "SCRIPT_FILENAME" FastCGI parameter to the full path of the PHP script being executed.<br />
 `fastcgi_param SCRIPT_NAME $fastcgi_script_name;` Sets the value of the "SCRIPT_NAME" FastCGI parameter to the actual path of the PHP script.<br />
 ***
-# Nginx/nginx1.conf 🐧
+# WP_Task/Nginx/nginx1.conf 🐧
 
 <p align="center">
   <img width="500" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/56b8477b-761b-41f7-a5fb-8938676ba76d">
@@ -232,7 +232,7 @@ http {
 `return 302 http://llinux.ir;` Returns a 302 HTTP status code (Found) with a redirection URL of http://llinux.ir.<br />
 `return 404;` Returns a 404 HTTP status code (Not Found).
 ***
-# Nginx/nginx2.conf 🐅 
+# WP_Task/Nginx/nginx2.conf 🐅 
 
 <p align="center">
   <img width="500" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/22b5d378-145a-4299-b5a9-32b61128983f">
@@ -312,7 +312,7 @@ http {
 `upstream lb` This means the HTTP traffic will be forwarded to two servers on 127.0.0.1 with ports 81 and 82 for load balancing.<br />
 `proxy_pass http://lb;` lb will distribute the traffic between the two defined servers (127.0.0.1:81 and 127.0.0.1:82) using the IP hash load balancing method.
 ***
-# Nginx/nginx3.conf 🐦  
+# WP_Task/Nginx/nginx3.conf 🐦  
 
 <p align="center">
   <img width="500" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/48dfed66-7b84-4003-8a68-5b8ef5f43848">
