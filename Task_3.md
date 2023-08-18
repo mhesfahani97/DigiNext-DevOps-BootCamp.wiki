@@ -80,9 +80,58 @@
        server web1 web1:80 check
        server web2 web2:80 check
        server web3 web3:80 check
+
 ```
    This section defines a backend named "back_nginx" with the following settings:
    - `balance roundrobin`: Specifies the load balancing algorithm to be round-robin, which distributes requests evenly among the listed servers.
    - `server` directives define backend servers with their names and IP:port combinations. The 'check' keyword indicates that HAProxy should periodically check the server's health.
 ***
+
+# HAProxy_Task/haproxy2.cfg
+
+<p align="center">
+  <img width="450" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/98c6c826-2905-4988-81ff-7f9d22a80beb">
+</p>
+
+
+This HAProxy configuration is designed to perform path-based load balancing for incoming HTTP requests. It routes requests to different backend servers based on the paths specified in the URL. The configuration ensures that requests with specific paths are directed to corresponding backend servers.
+
+```plaintext
+frontend main
+    bind *:80
+```
+The `frontend` section defines the listener for incoming requests on port 80. It indicates that HAProxy should listen on all available IP addresses (`*`) on port 80.
+
+```plaintext
+    use_backend back_a if { path /a } || { path_beg /a/ }
+    use_backend back_b if { path /b } || { path_beg /b/ }
+    use_backend back_c if { path /c } || { path_beg /c/ }
+```
+The `use_backend` directives within the `frontend` section define how incoming requests should be routed to different backend servers based on the path in the URL. Requests with paths that match `/a` or start with `/a/` are directed to `back_a` backend. Similarly, requests with paths matching `/b` or starting with `/b/` are sent to `back_b` backend, and requests with paths matching `/c` or starting with `/c/` are sent to `back_c` backend.
+
+```plaintext
+backend back_a
+    http-request replace-path /a(/)?(.*) /\2
+    server vm1 192.168.100.2:80 check
+```
+Each `backend` section represents a different backend server. Here, `back_a` is associated with a server at `192.168.100.2` on port 80. The `http-request replace-path` directive modifies the request path before forwarding it to the backend server. In this case, it removes `/a` or `/a/` from the beginning of the path.
+
+```plaintext
+backend back_b
+    http-request replace-path /b(/)?(.*) /\2
+    server vm2 192.168.100.3:80 check
+```
+`back_b` and `back_c` backends are defined similarly, but they are associated with different backend servers (`192.168.100.3` and `192.168.100.4` respectively). The `http-request replace-path` directive is used to adjust the path before forwarding the request.
+
+```plaintext
+backend back_c
+    http-request replace-path /c(/)?(.*) /\2
+    server vm3 192.168.100.4:80 check
+```
+
+**Usage Explanation:**
+
+This configuration is useful when you have multiple services hosted on different backend servers, and you want to route requests based on specific paths in the URL. For instance, requests to `/a` would be handled by one server (`vm1`), requests to `/b` by another server (`vm2`), and requests to `/c` by yet another server (`vm3`).
+
+By utilizing path-based load balancing, you can efficiently distribute traffic across different backend servers based on the specific requirements of your application. This is particularly valuable for scenarios where you want to segregate functionality into distinct backend services, all accessible through a single public IP and port.  
 Feel free to use this text in your GitHub wiki. If you have any more questions or need further assistance, please don't hesitate to ask!
