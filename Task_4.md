@@ -29,3 +29,19 @@ before starting the any task, first we should learn the definition of some keywo
 
  - In a real production example, imagine you have an e-commerce application running on Kubernetes. This application consists of different microservices, each in its own pod. The scheduling process involves deciding which nodes in the cluster should host these pods. Factors like available resources (CPU, memory), node health, and any special requirements of the pods influence this decision. For instance, if a pod requires a lot of CPU power, Kubernetes scheduler will aim to place it on a node with sufficient CPU resources. This intelligent allocation ensures efficient resource utilization and high availability, making your application responsive and resilient even during traffic spikes.
 
+**what is pod?** In Kubernetes, a pod is the smallest deployable unit that can hold one or more containers. Containers within the same pod share the same network namespace, IP address, and storage, making them tightly coupled.
+
+ - Think of a pod as a "group" of containers that work closely together and share resources.
+
+ - In a real production example, consider a content management system (CMS) deployed on Kubernetes. A pod in this context could consist of two containers: one for the CMS application code and another for the associated database. These containers need to communicate closely, and they can do so efficiently within the same pod due to the shared networking. This setup ensures that the application code can access the database without external networking, making the communication faster and more secure. By grouping these related containers into a single pod, Kubernetes simplifies management and ensures they're scheduled together on the same node.
+
+**attention 2** imagine you have a pod hosting a container that provides a service to clients. As demand increases and the load on that container grows, instead of adding more containers to the same pod (which would essentially be like hiring more staff for a small office), you would create a new pod. This new pod would have the same type of container as the original one. it will done on same node or another node.
+
+**attention 2** it is better to use single-container and not multi-container in a pod.
+
+**what is a helper container?** A helper container in a pod is an additional container that is included to provide support or auxiliary functionality to the main application container within the same pod.
+
+ - Think of a helper container as a "sidekick" that assists the main container in specific tasks.
+
+ - In a real production example, consider a microservices architecture where each microservice is deployed within its own pod. One microservice might require periodic backup of its data to an external storage service. Instead of adding this backup functionality directly into the main microservice code, a helper container can be included in the same pod. This helper container is responsible for performing scheduled backups and transferring data to the storage service. By isolating backup-related tasks into a helper container, you maintain a cleaner separation of concerns and reduce complexity in the main microservice container. This approach also allows for easier updates or modifications to the backup process without affecting the main microservice's functionality.
+
