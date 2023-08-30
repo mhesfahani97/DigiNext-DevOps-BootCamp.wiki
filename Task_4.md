@@ -68,8 +68,10 @@
 
  - Think of a pod network as the "internet" that connects pods across your Kubernetes cluster.
 
- - In a real production example, let's say you have a Kubernetes cluster running a multi-tier web application. The frontend pods handle user requests, the backend pods manage business logic, and the database pods store data. These pods are distributed across various nodes. The pod network ensures that frontend pods can communicate with backend pods, which in turn can access the databases. Even if these pods are on different physical machines, the pod network ensures seamless communication, creating a cohesive application experience for users. This network abstraction shields developers from the complexities of actual network configurations and helps maintain the logical connectivity of the application's components.
-
+ - In a real production example, let's say you have a Kubernetes cluster running a multi-tier web application. The frontend pods handle user requests, the backend pods manage business logic, and the database pods store data. These pods are distributed across various nodes. The pod network ensures that frontend pods can communicate with backend pods, which in turn can access the databases. Even if these pods are on different physical machines, the pod network ensures seamless communication, creating a cohesive application experience for users. This network abstraction shields developers from the complexities of actual network configurations and helps maintain the logical connectivity of the application's components.  
+[This](https://opensource.com/article/22/6/kubernetes-networking-fundamentals) is the best site for understanding podnetwork.
 <p align="center">
   <img width="600" height="300" src="https://github.com/mhesfahani97/DigiNext-DevOps-BootCamp/assets/110684930/94d06faf-07e8-43b3-a4fe-390ba449cfe1">
 </p>
+
+**what is manifest?** In Kubernetes, a manifest is a declarative configuration file written in YAML or JSON that describes the desired state of Kubernetes resources. Manifests define what resources should be created, their properties, and how they should be orchestrated within the cluster.
