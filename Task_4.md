@@ -110,7 +110,9 @@ users:
       city: Nowhere
       state: NY
 ```
+**what is replicaset?** 
 
+ 
 
 
 
