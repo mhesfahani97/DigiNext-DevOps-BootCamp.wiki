@@ -75,3 +75,42 @@
 </p>
 
 **what is manifest?** In Kubernetes, a manifest is a declarative configuration file written in YAML or JSON that describes the desired state of Kubernetes resources. Manifests define what resources should be created, their properties, and how they should be orchestrated within the cluster.
+
+**three short example codes in YAML**  
+key/value pair  
+```yaml
+name: Donald Trump
+country: USA
+```
+array or list
+```yaml
+fruits:
+ - apple
+ - banana
+```
+Dictionary or map
+```yaml
+person:
+  name: Donald Trump
+  country: USA
+```
+This YAML code defines a list of users. Each user is a dictionary that contains the keys name, age, and address. The key address is a nested dictionary that contains the keys street, city, and state.
+```yaml
+users:
+  - name: John Doe
+    age: 30
+    address:
+      street: Main Street
+      city: Anytown
+      state: CA
+  - name: Jane Doe
+    age: 25
+    address:
+      street: Elm Street
+      city: Nowhere
+      state: NY
+```
+
+
+
+
