@@ -114,5 +114,63 @@ users:
 
  **what is deployment?**
 
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+  labels:
+    app: myapp
+    type: front-end
+```
+`apiVersion:` Specifies the version of the Kubernetes API being used, in this case, apps/v1.
+`kind:` Specifies the type of Kubernetes resource being created, which is a Deployment in this case.
+`metadata:` Contains metadata about the Deployment, including its name and labels.
 
+```yaml
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+```
+`spec:` Describes the desired state of the Deployment.
+`replicas:` Specifies the number of replicas (Pods) that should be created and maintained.
+`selector:` Defines how the Deployment selects which Pods to manage.
+`matchLabels:` Specifies that the Deployment will manage Pods with the label app: myapp.
+
+```yaml
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx:latest
+```
+`template:` Defines the template for creating Pods controlled by this Deployment.
+`metadata:` Contains metadata for the Pods created by the template.
+`labels:` Labels to apply to the Pods. In this case, the label app: myapp is applied.
+`spec:` Describes the specification of the Pods created by this template.
+`containers:` Specifies the containers running in the Pod.
+‍‍`name:` The name of the container within the Pod, which is "nginx-container" in this case.
+`image:` Specifies the Docker image to use for this container, which is "nginx:latest" in this example.
+
+```yaml
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "200m"
+            memory: "256Mi"
+        ports:
+        - containerPort: 80
+```
+‍`resources:` Defines resource requests and limits for the container.
+`requests:` The amount of CPU and memory requested by the container.
+`limits:` The maximum amount of CPU and memory that the container can use.
+ports: Specifies the ports that the container exposes.
+containerPort: Indicates that the container listens on port 80.
 
